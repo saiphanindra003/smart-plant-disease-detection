@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="iconn.png">
+  <meta charset="UTF-8">
+  <title>AgroVision AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="preloader">
+  <div class="loader-content">
+    <h1 class="loader-title">🌿 AgroVision AI</h1>
+    <div class="loader-spinner"></div>
+    <p>Initializing AI Engine...</p>
+  </div>
+</div>
+<div id="welcomeScreen" class="welcome hidden">
+  <div class="welcome-box">
+    <h1>Welcome User 👋</h1>
+    <p>Please select your language</p>
+
+    <div class="language-options">
+      <button onclick="selectLanguage('en')">English</button>
+      <button onclick="selectLanguage('hi')">हिन्दी</button>
+      <button onclick="selectLanguage('te')">తెలుగు</button>
+      <button onclick="selectLanguage('ta')">தமிழ்</button>
+      <button onclick="selectLanguage('ml')">മലയാളം</button>
+      <button onclick="selectLanguage('kn')">ಕನ್ನಡ</button>
+    </div>
+  </div>
+</div>
+<canvas id="particleCanvas"></canvas>
+
+<header class="main-nav" id="mainNav">
+ <span class="main-tab active" data-tab="home" data-key="navHome">Home</span>
+<span class="main-tab" data-tab="disease" data-key="navDisease">Disease</span>
+<span class="main-tab" data-tab="pesticide" data-key="navPesticide">Pesticides</span>
+<span class="main-tab" data-tab="result" data-key="navResult">Results</span>
+<span class="main-tab" data-tab="about" data-key="navAbout">About</span>
+</header>
+
+<main class="content">
+
+  <!-- HOME -->
+  <section id="home" class="tab active hero-section">
+    <div class="hero">
+
+      <h1>🌿 AgroVision AI</h1>
+      <p class="hero-tagline" >
+        Smart Plant Disease Detection using Deep Learning
+      </p>
+
+      <!-- HOW IT WORKS AT TOP -->
+  <h2 data-key="howTitle">How It Works</h2>
+
+  <div class="steps">
+    <div class="step" data-key="step1">📷 Upload Leaf Image</div>
+    <div class="step" data-key="step2">🤖 AI Analyzes Disease</div>
+    <div class="step" data-key="step3">💊 Get Smart Treatment</div>
+  </div>
+
+  <!-- UPLOAD SECTION BELOW -->
+  <div class="upload-box">
+    <h2 data-key="uploadTitle">Upload Leaf Image</h2>
+    <div class="image-preview">📷 Choose a leaf image</div>
+    <input type="file" id="imageUpload" hidden>
+    <button class="upload-btn" data-key="analyzeBtn">Analyze Leaf</button>
+    <div class="scan-overlay" id="scanOverlay">
+    <div class="scan-line"></div>
+    <p>AI Analyzing...</p>
+</div>
+  </div>
+
+  </section>
+
+  <!-- DISEASE -->
+  <section id="disease" class="tab">
+   <h2 data-key="diseaseTitle">Plant Disease Detection</h2>
+<p data-key="diseaseDesc">Deep learning based plant disease identification.</p>
+  </section>
+
+  <!-- PESTICIDES -->
+  <section id="pesticide" class="tab">
+    <h2 data-key="pesticideTitle">Pesticide Recommendation</h2>
+<p data-key="pesticideDesc">Smart pesticide suggestions for detected diseases.</p>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="result" class="tab">
+  <h2 id="leafName"></h2>
+
+  <div class="result-card">
+  <p><strong>Disease:</strong> Leaf Blight</p>
+  <p><strong>Pesticide:</strong> Neem Oil</p>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="confidenceBar"></div>
+  </div>
+  <p id="confidenceText">Confidence: 0%</p>
+</div>
+</section>
+  <!-- ABOUT -->
+  <section id="about" class="tab">
+   <h2 data-key="aboutTitle">About AgroVision AI</h2>
+<p data-key="aboutDesc">
+  AgroVision AI is a deep learning-based pesticide recommendation
+  framework for intelligent plant disease control.
+</p>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
